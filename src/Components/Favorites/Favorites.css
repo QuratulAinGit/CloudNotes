@@ -1,0 +1,27 @@
+.screen-box {
+  background: rgba(255,255,255,0.7);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+
+.fav-item:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.fav-cover {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  object-fit: cover;
+}

@@ -1,0 +1,88 @@
+/* Playlist Container */
+.screen-box {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 15px;
+  border-radius: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+}
+
+/* Playlist Title */
+.screen-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Each Song Item */
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  background: none;
+}
+
+.playlist-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Cover Images */
+.pl-cover {
+  width: 10px;       /* Default cover size for all songs */
+  height: 10px;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Optional: different size for specific songs */
+.pl-cover.forever-star {
+  width: 10px; /* adjust as needed */
+  height: 10px;
+}
+
+.pl-cover.spring-snow {
+  width: 10px; /* adjust as needed */
+  height: 10px;
+}
+
+/* Song Info */
+.pl-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pl-info h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #222;
+}
+
+.pl-info p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #555;
+}
+
+/* Heart Icon (Favorites) */
+.heart-icon {
+  cursor: pointer;
+  font-size: 1rem;
+  color: #ff4b5c; /* Default light red for unfilled heart */
+  user-select: none;
+}
+
+.heart-icon.liked {
+  color: #c00; /* Dark red when added to favorites */
+}
+
+.heart-icon:hover {
+  transform: none; /* No animation */
+}

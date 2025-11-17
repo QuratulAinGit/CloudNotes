@@ -1,0 +1,31 @@
+.screen-box {
+  background: rgba(255,255,255,0.7);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.setting-item {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-item label {
+  font-weight: bold;
+  color: #333;
+}
+
+.save-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  background: #48cae4;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-btn:hover {
+  background: #0096c7;
+}
