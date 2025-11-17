@@ -1,31 +1,90 @@
-.screen-box {
-  background: rgba(255,255,255,0.7);
-  padding: 20px;
+.panel-card {
+  background: rgba(255,255,255,0.95);
+  padding: 18px;
   border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 400px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
 }
 
-.setting-item {
-  margin-bottom: 15px;
+.panel-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #333;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.setting-item label {
-  font-weight: bold;
-  color: #333;
+/* Setting Item */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 12px;
+  transition: 0.3s ease, box-shadow 0.3s ease;
 }
 
-.save-btn {
-  padding: 10px 20px;
-  border-radius: 12px;
-  border: none;
-  background: #48cae4;
-  color: white;
+.setting-item:hover {
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.setting-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Select Dropdown */
+.setting-item select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
   cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* Save Button */
+.save-btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 12px;
+  background: #6b5b95;
+  color: #fff;
   font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .save-btn:hover {
-  background: #0096c7;
+  background: #5a4b7f;
+  transform: translateY(-2px);
+}
+
+/* ===== Tablet ===== */
+@media screen and (max-width: 768px) {
+  .panel-card { padding: 14px; gap: 14px; }
+  .panel-card h2 { font-size: 1.25rem; }
+  .setting-item label { font-size: 0.95rem; }
+  .setting-item select { font-size: 0.9rem; }
+  .save-btn { padding: 9px 12px; font-size: 0.95rem; }
+}
+
+/* ===== Mobile ===== */
+@media screen and (max-width: 480px) {
+  .panel-card { padding: 12px; gap: 12px; }
+  .panel-card h2 { font-size: 1.1rem; }
+  .setting-item label { font-size: 0.85rem; }
+  .setting-item select { font-size: 0.8rem; }
+  .save-btn { padding: 8px 10px; font-size: 0.85rem; }
 }

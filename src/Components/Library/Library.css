@@ -1,67 +1,79 @@
-/* Main Library Container */
 .library-screen {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255,255,255,0.95);
   padding: 20px;
   border-radius: 20px;
-  max-height: 80vh;
+  max-height: 75vh;
   overflow-y: auto;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
 }
 
 /* Title */
 .lib-title {
-  font-size: 1.4rem;
-  margin-bottom: 15px;
-  color: #444;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* Each Song Item */
-.library-item {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
-  margin: 8px 0;
-  border-radius: 12px;
-  background: #fff;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-.library-item:hover {
-  background: #f0f0f0;
-  transform: translateX(4px);
+/* Library Item */
+.lib-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.lib-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
 }
 
 /* Cover Image */
 .lib-cover {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
   object-fit: cover;
-  flex-shrink: 0;
 }
 
 /* Song Info */
-.lib-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
 .lib-info h4 {
+  font-size: 1.2rem;
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
   color: #222;
 }
 
 .lib-info p {
-  margin: 0;
-  font-size: 0.8rem;
-  color: #555;
+  font-size: 0.9rem;
+  color: #666;
+  margin: 2px 0 0 0;
+}
+
+/* ===== Tablet ===== */
+@media screen and (max-width: 768px) {
+  .library-screen { padding: 14px; gap: 12px; }
+  .lib-title { font-size: 1.5rem; }
+  .lib-cover { width: 50px; height: 50px; }
+  .lib-info h4 { font-size: 1.1rem; }
+  .lib-info p { font-size: 0.85rem; }
+}
+
+/* ===== Mobile ===== */
+@media screen and (max-width: 480px) {
+  .library-screen { padding: 12px; gap: 10px; }
+  .lib-title { font-size: 1.3rem; }
+  .lib-cover { width: 40px; height: 40px; }
+  .lib-info h4 { font-size: 1rem; }
+  .lib-info p { font-size: 0.75rem; }
+  .lib-item { padding: 10px; gap: 10px; }
 }

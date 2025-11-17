@@ -1,8 +1,8 @@
 import React from "react";
+import { FaHeart } from "react-icons/fa";
 import "./SongList.css";
 
 const SongList = ({ songs, currentSong, setCurrentSong, favorites, toggleFavorite }) => {
-  // Update songs with correct artist names
   const updatedSongs = songs.map(song => {
     if (song.title === "Blue") return { ...song, artist: "Yung Kai" };
     if (song.title === "Forever Star") return { ...song, artist: "Zhang Yi Hao" };
@@ -23,24 +23,21 @@ const SongList = ({ songs, currentSong, setCurrentSong, favorites, toggleFavorit
             className={`song-item ${currentSong.id === song.id ? "active" : ""}`} 
             onClick={() => setCurrentSong(song)}
           >
-            {/* Song Cover */}
             <img src={song.cover} alt={song.title} className="song-cover" />
 
-            {/* Song Info */}
             <div className="song-info">
               <div className="song-title">{song.title}</div>
-              <div className="artist">{song.artist}</div>
+              <div className="song-artist">{song.artist}</div>
             </div>
 
-            {/* Heart Button */}
             <div 
-              className={`heart ${isFav ? "liked" : ""}`}
+              className="heart"
               onClick={(e) => {
                 e.stopPropagation();
                 toggleFavorite(song);
               }}
             >
-              {isFav ? "❤️" : "🤍"}
+              <FaHeart color={isFav ? "#ff6b81" : "#ccc"} />
             </div>
           </div>
         );

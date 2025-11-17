@@ -1,40 +1,90 @@
 .sidebar {
-  width: 180px;
-  background: rgba(255,255,255,0.7);
-  padding: 20px;
-  border-radius: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  min-width: 220px;
+  transition: all 0.3s ease;
 }
 
 .sidebar-logo {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: bold;
   text-align: center;
-  color: #ff6f91;
+  color: #6b5b95;
+  margin-bottom: 15px;
 }
 
 .sidebar-menu button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  border: none;
-  background: #fff;
-  font-size: 0.95rem;
-  color: #6b5b95;
-  cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
 }
 
-.sidebar-menu button:hover {
-  background: #f0f0f0;
-}
-
+.sidebar-menu button:hover,
 .sidebar-menu .active-btn {
-  background: #ffdee9;
-  font-weight: bold;
+  background-color: #f0f0f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  color: #6b5b95;
+}
+
+.sidebar-menu button svg {
+  font-size: 1.1rem;
+}
+
+/* ===== Tablet ===== */
+@media screen and (max-width: 768px) {
+  .sidebar {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 15px;
+    gap: 12px;
+    border-radius: 15px;
+    min-width: unset;
+  }
+  .sidebar-logo {
+    font-size: 1.2rem;
+  }
+  .sidebar-menu button {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.9rem;
+    justify-content: center;
+  }
+}
+
+/* ===== Mobile ===== */
+@media screen and (max-width: 480px) {
+  .sidebar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  .sidebar-logo {
+    display: none; /* Hide logo on very small screens */
+  }
+  .sidebar-menu button {
+    flex: 1;
+    padding: 8px;
+    font-size: 0.8rem;
+    justify-content: center;
+  }
+  .sidebar-menu button svg {
+    font-size: 1rem;
+  }
 }

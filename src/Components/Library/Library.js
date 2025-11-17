@@ -1,14 +1,15 @@
 import React from "react";
+import { FaMusic } from "react-icons/fa";
 import "./Library.css";
 
 const Library = ({ songs, setCurrentSong }) => {
   return (
     <div className="library-screen">
-      <h2 className="lib-title">All Songs Library</h2>
+      <h2 className="lib-title"><FaMusic /> All Songs Library</h2>
       {songs.map((song) => (
         <div
           key={song.id}
-          className="library-item"
+          className="lib-item"
           onClick={() => setCurrentSong(song)}
         >
           <img src={song.cover} alt={song.title} className="lib-cover" />

@@ -1,27 +1,116 @@
-.screen-box {
-  background: rgba(255,255,255,0.7);
-  padding: 20px;
+/* ===== Library / Favorites Panel ===== */
+.library-screen {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 18px;
   border-radius: 20px;
+  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  max-height: 80vh;
+  overflow-y: auto;
+  transition: all 0.3s ease;
 }
 
+/* Favorite Item */
 .fav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 14px;
+  padding: 12px 15px;
+  background: #fff;
+  border-radius: 15px;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 12px;
-  transition: background 0.2s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .fav-item:hover {
-  background: rgba(0,0,0,0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
 .fav-cover {
-  width: 50px;
-  height: 50px;
-  border-radius: 10px;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
   object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fav-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fav-info h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.fav-info p {
+  margin: 3px 0 0 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Heart Icon on right */
+.fav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fav-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ff4b6e;
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.fav-actions button:hover {
+  transform: scale(1.2);
+}
+
+/* ===== Tablet ===== */
+@media screen and (max-width: 768px) {
+  .library-screen {
+    padding: 14px;
+    gap: 14px;
+  }
+  .fav-item {
+    gap: 12px;
+    padding: 10px 12px;
+  }
+  .fav-cover {
+    width: 50px;
+    height: 50px;
+  }
+  .fav-info h4 { font-size: 1rem; }
+  .fav-info p { font-size: 0.8rem; }
+  .fav-actions button { font-size: 1.1rem; }
+}
+
+/* ===== Mobile ===== */
+@media screen and (max-width: 480px) {
+  .library-screen {
+    padding: 10px;
+    gap: 10px;
+  }
+  .fav-item {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .fav-cover {
+    width: 40px;
+    height: 40px;
+  }
+  .fav-info h4 { font-size: 0.95rem; }
+  .fav-info p { font-size: 0.7rem; }
+  .fav-actions button { font-size: 1rem; }
 }

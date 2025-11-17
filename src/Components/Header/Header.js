@@ -1,9 +1,11 @@
 import React from "react";
+import { FaMusic } from "react-icons/fa";
 import "./Header.css";
 
 const Header = () => (
   <header className="header">
-    <h1>🎵 CloudNotes</h1>
+    <FaMusic />
+    <h1>CloudNotes</h1>
   </header>
 );
 

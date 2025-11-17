@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FaCog, FaBell } from "react-icons/fa";
 import "./Settings.css";
 
 const Settings = ({ themeMode, setThemeMode }) => {
@@ -6,34 +7,38 @@ const Settings = ({ themeMode, setThemeMode }) => {
   const [notifications, setNotifications] = useState(true);
 
   const handleSave = () => {
-    setThemeMode(selectedTheme); // <- yaha App.js ka state update hoga
+    setThemeMode(selectedTheme);
     alert("Settings saved!");
   };
 
   return (
     <div className="panel-card">
-      <h2>Settings</h2>
+      <h2><FaCog /> Settings</h2>
 
       <div className="setting-item">
-        <label>Theme:</label>
+        <label>
+          Theme:
+        </label>
         <select value={selectedTheme} onChange={(e) => setSelectedTheme(e.target.value)}>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
+          <option value="light">🌞 Light</option>
+          <option value="dark">🌙 Dark</option>
         </select>
       </div>
 
       <div className="setting-item">
         <label>
+          <FaBell /> Enable Notifications
           <input 
             type="checkbox" 
             checked={notifications} 
             onChange={() => setNotifications(!notifications)} 
           />
-          Enable Notifications
         </label>
       </div>
 
-      <button className="save-btn" onClick={handleSave}>Save Changes</button>
+      <button className="save-btn" onClick={handleSave}>
+        Save Changes
+      </button>
     </div>
   );
 };

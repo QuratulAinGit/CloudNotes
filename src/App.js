@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Header from "./Components/Header/Header";
 import Footer from "./Components/Footer/Footer";
 import Sidebar from "./Components/Sidebar/Sidebar";
@@ -14,7 +14,7 @@ const songsData = [
   { 
     id: 1, 
     title: "Blue", 
-    artist: "DJ Vintage", 
+    artist: "Yung Kai", 
     duration: "3:45", 
     src: "/songs/song1.mp3",
     cover: "/images/blue.webp",
@@ -23,7 +23,7 @@ const songsData = [
   { 
     id: 2, 
     title: "Spring Snow", 
-    artist: "Old Time", 
+    artist: "Kwon Jung Yeol", 
     duration: "4:02", 
     src: "/songs/song2.mp3",
     cover: "/images/springsnow.webp",
@@ -32,7 +32,7 @@ const songsData = [
   { 
     id: 3, 
     title: "Forever Star", 
-    artist: "Cassette Club", 
+    artist: "Zhang Yi Hao", 
     duration: "3:30", 
     src: "/songs/song3.mp3",
     cover: "/images/foreverstar.webp",
@@ -43,8 +43,8 @@ const songsData = [
 function App() {
   const [currentSong, setCurrentSong] = useState(songsData[0]);
   const [favorites, setFavorites] = useState([]);
-  const [activePage, setActivePage] = useState("songlist"); // default page
-  const [themeMode, setThemeMode] = useState("light"); // light or dark
+  const [activePage, setActivePage] = useState("songlist");
+  const [themeMode, setThemeMode] = useState("light");
 
   const toggleFavorite = (song) => {
     setFavorites(prev =>
@@ -54,10 +54,6 @@ function App() {
     );
   };
 
-  const currentIndex = songsData.findIndex(song => song.id === currentSong.id);
-  const nextSong = songsData[(currentIndex + 1) % songsData.length];
-
-  // Background color based on current song & theme
   const getBackgroundColor = () => {
     return themeMode === "light" ? currentSong.theme.light : currentSong.theme.dark;
   };
@@ -86,20 +82,21 @@ function App() {
   };
 
   return (
-    <div className="app" style={{ backgroundColor: getBackgroundColor(), transition: "background-color 0.5s ease" }}>
+    <div className="app" style={{ backgroundColor: getBackgroundColor() }}>
       <Header />
       <div className="main-layout">
-        <Sidebar setActivePage={setActivePage} activePage={activePage} />
-        <div className="song-list-container">
+        <Sidebar activePage={activePage} setActivePage={setActivePage} />
+        <div className="content-panel">
           {renderPage()}
-        </div>
-        <div className="player-container">
-          <Player 
-            currentSong={currentSong} 
-            nextSong={nextSong} 
-            favorites={favorites} 
-            toggleFavorite={toggleFavorite} 
-          />
+          <div className="player-container">
+            <Player 
+              song={currentSong} 
+              playlist={songsData} 
+              favorites={favorites} 
+              toggleFavorite={toggleFavorite} 
+              setCurrentSong={setCurrentSong} 
+            />
+          </div>
         </div>
       </div>
       <Footer />
